@@ -1,0 +1,181 @@
+/* ===== カラーパレット ===== */
+:root{
+  --mp-pink:#FDB9C8;
+  --mp-blue:#004CA0;
+  --mp-black:#111; /* 高級感のある黒 */
+}
+
+/* ===== ページ土台 ===== */
+.personal-page{
+  min-height:100vh;
+  background: linear-gradient(135deg, #f9c4d2 0%, #c4b8ff 45%, #a9c1ff 100%);
+  color:#222;
+}
+
+/* ===== バナー ===== */
+.top-banner{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 18px; background:var(--mp-black); color:#fff;
+}
+.brand{
+  font-weight:900; letter-spacing:.5px; color:var(--mp-pink);
+  text-shadow:0 1px 0 rgba(0,0,0,.3);
+}
+.banner-actions{ display:flex; gap:8px; }
+.pill-link{
+  padding:6px 12px; border-radius:999px; text-decoration:none;
+  background:rgba(255,255,255,.08); color:#eee;
+}
+.pill-link:hover, .pill-link.active{ background:var(--mp-blue); color:#fff; }
+
+/* ===== タイトル・入力 ===== */
+.page-title{
+  text-align:center; margin:24px 0 10px; font-size:2.1rem;
+  color:#fff; text-shadow:0 2px 0 rgba(0,0,0,.25);
+}
+.title-memo-row{
+  width:min(980px,92vw); margin:0 auto 10px; display:grid; gap:10px;
+}
+.title-input, .memo-input{
+  width:100%; border:none; border-radius:18px;
+  background:rgba(255,255,255,.9);
+  box-shadow:0 10px 22px rgba(0,0,0,.12) inset, 0 8px 16px rgba(0,0,0,.08);
+  padding:12px 16px; font-size:1rem;
+}
+.memo-input{ min-height:74px; resize:vertical; }
+
+/* ===== モード切替（お洒落ピル） ===== */
+.select-mode{ display:flex; justify-content:center; gap:10px; margin:12px 0 6px; }
+.pill-btn{
+  padding:10px 18px; border:none; border-radius:999px; cursor:pointer;
+  background:linear-gradient(135deg, #fff, #e9e6ff);
+  box-shadow:0 6px 16px rgba(0,0,0,.15);
+  transition:transform .05s ease, filter .2s ease;
+}
+.pill-btn:hover{ transform:translateY(-1px); }
+.pill-btn.active{
+  background:linear-gradient(135deg, var(--mp-pink), #7ea0e6);
+  color:#fff; font-weight:800;
+}
+
+/* ===== 2カラムレイアウト ===== */
+.calendar-list-container{
+  width:min(1200px,92vw); margin:8px auto 22px;
+  display:grid; grid-template-columns:2fr 1fr; gap:18px;
+}
+.neo{
+  background:rgba(255,255,255,.45);
+  border-radius:18px; backdrop-filter: blur(8px);
+  box-shadow: 6px 6px 20px rgba(0,0,0,.16), -6px -6px 20px rgba(255,255,255,.35);
+}
+
+/* ===== カレンダー ===== */
+.calendar-container{ padding:14px; }
+.calendar-header{
+  display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:8px;
+}
+.nav-circle{
+  width:36px; height:36px; border-radius:999px; border:none; cursor:pointer;
+  background:linear-gradient(135deg, #ffffff, #dcd6ff);
+  box-shadow:0 6px 16px rgba(0,0,0,.15);
+  font-size:1.1rem;
+}
+.nav-circle:hover{ transform:translateY(-1px); }
+.ym{ min-width:180px; text-align:center; font-weight:800; color:#fff; text-shadow:0 1px 0 rgba(0,0,0,.3); }
+
+.calendar-table{
+  width:100%; border-collapse:separate; border-spacing:8px;
+}
+.calendar-table th{
+  text-align:center; font-weight:800; color:#fff; opacity:.95;
+}
+.calendar-table th.sunday{ color:#ff5a6b; }
+.calendar-table th.saturday{ color:#1e50ff; }
+
+.cell{
+  min-height:78px; border-radius:14px; background:rgba(255,255,255,.6);
+  box-shadow:6px 6px 16px rgba(0,0,0,.12), -6px -6px 16px rgba(255,255,255,.32);
+  padding:8px; cursor:pointer; vertical-align:top;
+  transition:transform .05s ease, background .2s ease;
+}
+.cell:hover{ transform:translateY(-1px); }
+.cell.today{ outline:2px solid var(--mp-pink); }
+.cell.holiday .daynum{ color:#ff5a6b; }
+.cell.sunday .daynum{ color:#ff5a6b; }
+.cell.saturday .daynum{ color:#2563eb; }
+.cell.selected{
+  background:linear-gradient(135deg, var(--mp-pink), #7ea0e6);
+  color:#fff;
+}
+.daynum{ font-weight:900; }
+.holiday-name{ font-size:.75rem; margin-top:2px; color:#ff5a6b; font-weight:700; }
+
+/* ===== サイドパネル ===== */
+.side-panel{ padding:16px; }
+.side-title{
+  font-size:1.1rem; font-weight:800; color:#fff; text-shadow:0 1px 0 rgba(0,0,0,.25);
+}
+.date-card{
+  background:rgba(255,255,255,.85); border-radius:12px; padding:10px; margin:10px 0;
+}
+.date-label{ font-weight:800; margin-bottom:6px; }
+.chips{ display:flex; flex-wrap:wrap; gap:6px; }
+.chip{
+  display:inline-block; padding:4px 10px; border-radius:999px;
+  background:var(--mp-blue); color:#fff; font-size:.85rem;
+}
+.chip.soft{ background:linear-gradient(135deg, #ffffff, #dcd6ff); color:#1f2b5c; }
+
+/* 時間帯ボタン */
+.time-options{ display:flex; gap:10px; flex-wrap:wrap; }
+.time-btn{
+  padding:8px 16px; border-radius:999px; border:none; cursor:pointer;
+  background:linear-gradient(135deg, #ffffff, #e6e6ff);
+  box-shadow:0 6px 16px rgba(0,0,0,.15);
+  transition:transform .05s ease;
+}
+.time-btn:hover{ transform:translateY(-1px); }
+.time-btn.active{
+  background:linear-gradient(135deg, #ffffff, #7ea0e6);
+  color:var(--mp-blue); font-weight:800;
+}
+
+/* カスタム時間帯 */
+.time-range{ display:flex; align-items:center; gap:10px; margin:8px 0; }
+.cute-select{
+  border:none; border-radius:12px; padding:8px 12px;
+  background:rgba(255,255,255,.95); box-shadow:0 6px 14px rgba(0,0,0,.1);
+}
+.time-separator{ font-weight:800; }
+
+/* 登録ボタン（大） */
+.register-btn{
+  width:100%; margin-top:10px; padding:14px 18px; border:none; border-radius:16px;
+  background:linear-gradient(135deg, var(--mp-blue), var(--mp-pink));
+  color:#fff; font-weight:800; letter-spacing:.05em; cursor:pointer;
+  box-shadow:0 12px 24px rgba(0,0,0,.2);
+}
+
+/* ===== 保存済みリスト ===== */
+.registered-list{ width:min(1200px,92vw); margin:0 auto 30px; }
+.saved-title{ font-size:1.05rem; font-weight:800; color:#222; margin:6px 0 10px; }
+.muted{ color:rgba(0,0,0,.6); }
+
+.schedule-card{ padding:14px; margin-bottom:12px; }
+.schedule-header{ font-weight:900; }
+.created-at{ opacity:.72; font-weight:400; margin-left:8px; }
+.schedule-memo{ margin:6px 0; }
+.schedule-items{ margin:0; padding-left:18px; }
+
+/* カード内ボタン */
+.card-actions{
+  display:flex; gap:8px; justify-content:flex-end; margin-top:10px;
+}
+.ghost-btn{
+  border:none; border-radius:12px; padding:8px 14px; cursor:pointer;
+  background:rgba(255,255,255,.9);
+  box-shadow:0 6px 14px rgba(0,0,0,.1);
+}
+.ghost-btn.primary{ color:#fff; background:linear-gradient(135deg, var(--mp-blue), #7ea0e6); }
+.ghost-btn.danger{ color:#fff; background:#a00028; }
+.ghost-btn:hover{ filter:brightness(1.05); }
